@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Seven Kingdoms — A Really Big Website</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="world">
+
+    <header class="title-card">
+        <p class="eyebrow">A REALLY BIG WEBSITE</p>
+        <h1>The Seven Kingdoms</h1>
+        <p>Scroll across the canvas to explore Westeros.</p>
+    </header>
+
+    <header class="map-heading">
+        <p class="eyebrow">A FIELD GUIDE TO THE REALM</p>
+        <h2>WESTEROS</h2>
+        <p>The known lands, from the Wall to Dorne</p>
+    </header>
+
+    <figure class="map-frame">
+        <img src="images/map.png"
+             alt="Parchment map illustration of Westeros with a river and mountain ridges">
+        <figcaption>THE WESTERN CONTINENT · </figcaption>
+    </figure>
+
+    <!-- Arrows connect the map markers to their region cards. -->
+    <svg class="map-arrows" viewBox="0 0 3200 2600"
+         aria-hidden="true">
+        <defs>
+            <marker id="arrowhead"
+                    markerWidth="10"
+                    markerHeight="10"
+                    refX="7"
+                    refY="3"
+                    orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#765a38"></path>
+            </marker>
+        </defs>
+
+        <path d="M1120 420 C1240 410, 1400 400, 1671 403"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M2250 300 C2150 300, 2050 330, 1671 403"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M2240 590 C2130 590, 2050 560, 1596 551"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M550 930 C720 930, 900 900, 1572 877"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M1050 1260 C1170 1230, 1350 1100, 1641 1025"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M2250 1320 C2130 1300, 1950 1260, 1606 1222"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M2600 1600 C2450 1560, 2200 1450, 1735 1331"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M1160 1830 C1290 1750, 1420 1540, 1582 1405"
+              marker-end="url(#arrowhead)"></path>
+
+        <path d="M2250 2180 C2110 2100, 1900 1800, 1596 1538"
+              marker-end="url(#arrowhead)"></path>
+
+        <g class="map-points">
+            <circle cx="1671" cy="403" r="10"></circle>
+            <circle cx="1671" cy="403" r="10"></circle>
+            <circle cx="1596" cy="551" r="10"></circle>
+            <circle cx="1572" cy="877" r="10"></circle>
+            <circle cx="1641" cy="1025" r="10"></circle>
+            <circle cx="1606" cy="1222" r="10"></circle>
+            <circle cx="1735" cy="1331" r="10"></circle>
+            <circle cx="1582" cy="1405" r="10"></circle>
+            <circle cx="1596" cy="1538" r="10"></circle>
+        </g>
+    </svg>
+
+    <section class="region" id="north">
+        <h2>The North</h2>
+        <p>Cold winds, old castles, and the long road south.</p>
+    </section>
+
+    <section class="landmark" id="the-wall">
+        <h2>The Wall</h2>
+        <p>A frozen frontier at the edge of the known realm.</p>
+    </section>
+
+    <section class="location" id="winterfell">
+        <h2>Winterfell</h2>
+        <p>Seat of House Stark.</p>
+        <span class="sigil">HOUSE STARK</span>
+    </section>
+
+    <section class="region" id="iron-islands">
+        <h2>The Iron Islands</h2>
+        <p>The sea shapes everything here.</p>
+    </section>
+
+    <section class="region" id="riverlands">
+        <h2>The Riverlands</h2>
+        <p>Rivers connect the center of Westeros.</p>
+    </section>
+
+    <section class="location royal" id="kings-landing">
+        <h2>King's Landing</h2>
+        <p>The capital and home of the Iron Throne.</p>
+        <span class="sigil">THE IRON THRONE</span>
+    </section>
+
+    <section class="location" id="dragonstone">
+        <h2>Dragonstone</h2>
+        <p>Black stone, volcanic cliffs, and old Targaryen history.</p>
+    </section>
+
+    <section class="region" id="the-reach">
+        <h2>The Reach</h2>
+        <p>Green fields and the heart of the realm's agriculture.</p>
+    </section>
+
+    <section class="region" id="dorne">
+        <h2>Dorne</h2>
+        <p>The far south, shaped by heat, mountains, and desert.</p>
+    </section>
+
+    <aside class="note-card">
+        <h2>How to explore</h2>
+        <p>
+            Move <span class="highlight">side to side</span> and up and down.
+            The page is intentionally huge.
+        </p>
+    </aside>
+
+    <div class="map-stamp">
+        ROYAL CARTOGRAPHER'S ARCHIVE<br>
+        <span>EST. 298 AC</span>
+    </div>
+
+    <aside id="secret-note">
+        <p>Some stories reveal themselves when you keep looking.</p>
+    </aside>
+
+    <footer class="footer">
+        <p>
+            THE NORTH REMEMBERS · THE NIGHT IS DARK AND FULL OF TERRORS
+            · VALAR MORGHULIS
+        </p>
+    </footer>
+
+</main>
+</body>
+</html>
