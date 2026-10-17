@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+}
+
+/* The sky temple sits behind everything and shows through the gaps,
+   the same way the landscape does in the Frutiger quilt. */
+body {
+  background-image: url("../images/sky-temple.jpg");
+  background-size: cover;
+  background-position: center 40%;
+  overflow: hidden;
+}
+
+/* Full-window grid: 12 columns x 6 rows.
+   "dense" packing lets tiles of different sizes fill the holes. */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  grid-auto-flow: dense;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ---------- Tile sizes (how many columns / rows a tile spans) ---------- */
+.w2 { grid-column: span 2; }
+.w3 { grid-column: span 3; }
+.w4 { grid-column: span 4; }
+.h2 { grid-row: span 2; }
+.h3 { grid-row: span 3; }
+
+/* ---------- Tile styles ---------- */
+
+/* 1. Knight, filling the whole tile */
+.knight {
+  background-image: url("../images/knight.jpg");
+  background-size: cover;
+  background-position: center 30%;
+}
+
+/* 2. Knight, small and repeated like wallpaper */
+.knight-tile {
+  background-image: url("../images/knight.jpg");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+/* 3. Castle, filling the whole tile */
+.castle {
+  background-image: url("../images/castle.jpg");
+  background-size: cover;
+  background-position: center 35%;
+}
+
+/* 4. Castle, zoomed in on the towers and repeated sideways */
+.castle-tile {
+  background-image: url("../images/castle.jpg");
+  background-size: auto 260%;
+  background-position: 0 30%;
+  background-repeat: repeat-x;
+}
+
+/* 5. Sky temple, zoomed in on the golden dome */
+.temple {
+  background-image: url("../images/sky-temple.jpg");
+  background-size: 320%;
+  background-position: 62% 62%;
+}
+
+/* 6. Sky temple clouds, repeated */
+.temple-tile {
+  background-image: url("../images/sky-temple.jpg");
+  background-size: auto 220%;
+  background-position: 0 25%;
+  background-repeat: repeat-x;
+}
+
+/* 7. Solid gold block (my version of the Frutiger quilt's purple) */
+.gold {
+  background-color: #ae19bc;
+}
+
+/* 8. Gap: an empty, see-through tile that reveals the background */
+.gap {
+  background: transparent;
+}
