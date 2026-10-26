@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burn-In</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="screen">
+
+    <!-- hidden toggle: each click flips the phosphor palette (:checked) -->
+    <input type="checkbox" id="mode" class="mode" aria-label="Shift phosphor color">
+
+    <!-- invisible layer that catches hover / click / hold for the whole screen -->
+    <label for="mode" class="hitbox" title="hover to wake · click to shift color · hold to warp"></label>
+
+    <!-- STILL STATE: a desktop that has been left on too long and burned into the glass -->
+    <div class="ghost" aria-hidden="true">
+      <div class="ghost-window">
+        <div class="ghost-bar"><span></span><span></span><span></span></div>
+        <p>untitled.txt</p>
+        <p class="ghost-line"></p>
+        <p class="ghost-line short"></p>
+        <p class="ghost-line"></p>
+      </div>
+      <div class="ghost-icons">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="ghost-taskbar">
+        <span class="ghost-start">Start</span>
+        <span class="ghost-clock">11:59 PM</span>
+      </div>
+      <p class="hint">hover to save this screen</p>
+    </div>
+
+    <!-- MOVING STATE: the screensaver -->
+    <div class="saver" aria-hidden="true">
+      <div class="aurora"></div>
+
+      <div class="stars">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="rings">
+        <b></b><b></b><b></b>
+      </div>
+
+      <div class="bounce-x">
+        <div class="bounce-y">
+          <div class="orb"></div>
+        </div>
+      </div>
+
+      <p class="hud">click: shift phosphor &nbsp;·&nbsp; hold: warp</p>
+    </div>
+
+    <div class="scanlines" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
