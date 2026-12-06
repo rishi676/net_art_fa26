@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In to Elsewhere</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <!-- Inter = plain office font, Cinzel = fantasy-game font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- The page starts in "office" mode. JavaScript switches the body's class to "realm". -->
+<body class="office">
+
+  <!-- Sparkles get added in here by JavaScript (only shows in realm mode) -->
+  <div id="sparkles" aria-hidden="true"></div>
+
+  <main>
+    <!--
+      Every piece of text that changes has TWO versions stored on it:
+      data-office="..."  = what it says at work
+      data-realm="..."   = what it says in the fantasy world
+      script.js reads these and swaps the text.
+    -->
+    <p class="top-line" data-office="Meridian Data Solutions — Employee Portal" data-realm="Welcome back, traveler">Meridian Data Solutions — Employee Portal</p>
+
+    <!-- The badge / character card -->
+    <section class="card" id="card">
+
+      <div class="card-header" data-office="EMPLOYEE ID" data-realm="CHARACTER SHEET">EMPLOYEE ID</div>
+
+      <!-- Portrait: a simple drawing made of shapes. CSS changes its colors in each mode. -->
+      <div class="portrait">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="halo" cx="50" cy="50" r="46"/>
+          <circle class="head" cx="50" cy="40" r="16"/>
+          <path class="body" d="M20 92 Q50 52 80 92 Z"/>
+          <!-- wizard hat: hidden in office mode -->
+          <path class="hat" d="M30 30 L50 2 L70 30 Z"/>
+          <!-- tie: hidden in realm mode -->
+          <path class="tie" d="M47 60 L53 60 L55 80 L50 86 L45 80 Z"/>
+        </svg>
+      </div>
+
+      <h1 class="name" data-office="R. Boominathan" data-realm="Rishi the Unbound">R. Boominathan</h1>
+      <p class="role" data-office="Data Entry Associate II" data-realm="Level 42 Sorcerer">Data Entry Associate II</p>
+
+      <dl class="fields">
+        <div>
+          <dt data-office="Department" data-realm="Guild">Department</dt>
+          <dd data-office="Billing, Floor 3" data-realm="The Order of the Floating City">Billing, Floor 3</dd>
+        </div>
+        <div>
+          <dt data-office="Employee #" data-realm="Realm">Employee #</dt>
+          <dd data-office="04821" data-realm="Elsewhere (East Server)">04821</dd>
+        </div>
+        <div>
+          <dt data-office="Status" data-realm="Status">Status</dt>
+          <dd id="status" data-office="Logged out" data-realm="Online — 3,214 players nearby">Logged out</dd>
+        </div>
+      </dl>
+
+      <!-- Stat bars: their width changes in CSS between modes -->
+      <div class="stats">
+        <p class="stat-label" data-office="Spreadsheets completed today" data-realm="Mana">Spreadsheets completed today</p>
+        <div class="bar"><span class="fill one"></span></div>
+        <p class="stat-label" data-office="Vacation days left" data-realm="Courage">Vacation days left</p>
+        <div class="bar"><span class="fill two"></span></div>
+      </div>
+
+      <!-- Barcode in office mode; turns into a row of runes in realm mode -->
+      <p class="barcode" data-office="|||‖||‖|||‖|‖||‖|||" data-realm="ᚱᛁᛋᚺᛁ · ᛟᚠ · ᛖᛚᛋᛖᚹᚺᛖᚱᛖ">|||‖||‖|||‖|‖||‖|||</p>
+    </section>
+
+    <!-- The button that triggers the transformation -->
+    <button id="toggle" data-office="Log in to Elsewhere" data-realm="Log out">Log in to Elsewhere</button>
+    <p class="hint" data-office="Hover over your badge. Then click the button." data-realm="Press Esc to return to work.">Hover over your badge. Then click the button.</p>
+  </main>
+
+  <!-- JavaScript goes last so the HTML above exists before the script runs -->
+  <script src="js/script.js"></script>
+</body>
+</html>

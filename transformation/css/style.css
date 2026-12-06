@@ -1,0 +1,192 @@
+/* =======================================================
+   Log In to Elsewhere — style.css
+   Two complete looks for one page:
+   body.office = cool, gray, rigid, corporate
+   body.realm  = warm, glowing, ornate, fantasy
+   ======================================================= */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+  /* "transition" makes the color change fade instead of snapping */
+  transition: background 1s, color 1s;
+}
+
+main {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+  z-index: 1;               /* keeps the card above the sparkles */
+}
+
+button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+.hint { font-size: 0.85rem; opacity: 0.7; }
+
+/* ---------- The card (shared by both modes) ---------- */
+.card {
+  padding: 1.5rem;
+  transition: all 0.8s;
+}
+.card-header { font-size: 0.8rem; letter-spacing: 0.2em; margin-bottom: 1rem; }
+.portrait svg { width: 110px; height: 110px; transition: all 0.8s; }
+.portrait svg * { transition: fill 0.8s, opacity 0.8s; }
+.name { margin: 0.6rem 0 0.2rem; font-size: 1.6rem; }
+.role { margin: 0 0 1rem; }
+
+.fields { margin: 0; text-align: left; }
+.fields div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid currentColor;
+  border-color: rgba(128, 128, 128, 0.3);
+}
+.fields dt { opacity: 0.7; }
+.fields dd { margin: 0; text-align: right; font-weight: 600; }
+
+.stats { margin-top: 1rem; text-align: left; font-size: 0.85rem; }
+.stat-label { margin: 0.6rem 0 0.2rem; }
+.bar { height: 8px; border-radius: 4px; overflow: hidden; }
+.fill { display: block; height: 100%; transition: width 1.2s, background 1s; }
+
+.barcode { margin: 1.2rem 0 0; font-family: monospace; font-size: 1.3rem; letter-spacing: 0.05em; white-space: nowrap; overflow: hidden; }
+
+
+/* =======================================================
+   MODE 1: OFFICE
+   ======================================================= */
+body.office {
+  background: #dfe3e8;
+  color: #2d3640;
+  font-family: "Inter", Arial, sans-serif;
+}
+.office .top-line { font-size: 0.85rem; color: #6b7684; }
+.office .card {
+  background: #fff;
+  border: 1px solid #b7c0ca;
+  border-top: 14px solid #3c6e9f;       /* lanyard-badge color stripe */
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.office .card-header { color: #3c6e9f; font-weight: 600; }
+.office .halo { fill: #e9edf1; }
+.office .head, .office .body { fill: #9aa5b1; }
+.office .hat { opacity: 0; }
+.office .tie { fill: #3c6e9f; opacity: 1; }
+.office .bar { background: #e6eaee; }
+.office .fill { background: #8a98a8; }
+.office .fill.one { width: 85%; }
+.office .fill.two { width: 8%; }
+.office button {
+  background: #3c6e9f;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-family: "Inter", Arial, sans-serif;
+}
+.office button:hover { background: #2f5a84; }
+
+/* Glitch: when you hover the badge at work, it flickers gold for a moment */
+.office .card.glitch { animation: glitch 0.6s steps(2) 2; }
+@keyframes glitch {
+  0%   { transform: translate(0); }
+  25%  { transform: translate(-3px, 1px) skewX(-2deg); border-top-color: #d9b25f; }
+  50%  { transform: translate(3px, -1px); filter: hue-rotate(160deg); }
+  75%  { transform: translate(-1px, 2px) skewX(2deg); }
+  100% { transform: translate(0); }
+}
+
+
+/* =======================================================
+   MODE 2: REALM
+   ======================================================= */
+body.realm {
+  background: radial-gradient(circle at 50% 30%, #5b3a7a 0%, #24152f 55%, #0f0914 100%);
+  color: #f3e6c4;
+  font-family: "Cinzel", Georgia, serif;
+}
+.realm .top-line { color: #d9b25f; font-style: italic; }
+.realm .card {
+  background: linear-gradient(160deg, rgba(60, 35, 80, 0.9), rgba(25, 14, 34, 0.95));
+  border: 3px double #d9b25f;
+  border-radius: 18px;
+  box-shadow: 0 0 40px rgba(217, 178, 95, 0.45), inset 0 0 30px rgba(217, 178, 95, 0.15);
+}
+.realm .card-header { color: #d9b25f; font-weight: 700; }
+.realm .name { color: #ffd77a; text-shadow: 0 0 14px rgba(255, 200, 90, 0.7); }
+.realm .portrait svg { filter: drop-shadow(0 0 12px #ffcf6b); }
+.realm .halo { fill: #ffcf6b; }
+.realm .head { fill: #f3e6c4; }
+.realm .body { fill: #7b3fa8; }
+.realm .hat { fill: #7b3fa8; opacity: 1; }
+.realm .tie { opacity: 0; }
+.realm .fields div { border-color: rgba(217, 178, 95, 0.35); }
+.realm .bar { background: rgba(255, 255, 255, 0.1); }
+.realm .fill.one { width: 92%; background: linear-gradient(90deg, #4f7dff, #9ad2ff); }
+.realm .fill.two { width: 78%; background: linear-gradient(90deg, #d9472b, #ffb347); }
+.realm .barcode { color: #d9b25f; font-size: 0.95rem; letter-spacing: 0; }
+.realm button {
+  background: linear-gradient(#e8c46f, #9b7633);
+  color: #24152f;
+  border: 2px solid #ffe7a8;
+  border-radius: 30px;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(255, 210, 120, 0.6);
+}
+.realm button:hover { filter: brightness(1.15); }
+
+
+/* ---------- Flip animation when switching modes ---------- */
+.card.flip { animation: flip 0.7s ease-in-out; }
+@keyframes flip {
+  0%   { transform: perspective(800px) rotateY(0); }
+  50%  { transform: perspective(800px) rotateY(90deg) scale(0.95); }
+  100% { transform: perspective(800px) rotateY(0); }
+}
+
+
+/* ---------- Sparkles (created by script.js) ---------- */
+#sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;   /* clicks go "through" the sparkles */
+}
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe7a8;
+  box-shadow: 0 0 10px 3px rgba(255, 215, 120, 0.8);
+  opacity: 0;
+  animation: twinkle linear infinite;
+}
+@keyframes twinkle {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  50%  { opacity: 1; transform: translateY(-20px) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.5); }
+}
+
+
+/* ---------- Respect people who turn off animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card.flip, .office .card.glitch, .sparkle { animation: none; }
+  .sparkle { opacity: 0.7; }
+}
