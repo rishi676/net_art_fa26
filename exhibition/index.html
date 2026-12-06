@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logged In to Elsewhere</title>
+
+  <!-- Fonts: Cinzel = fantasy-game titles, EB Garamond = readable "storybook" body,
+       VT323 = old computer / server terminal text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR: looks like a game launcher / server status bar ===== -->
+  <div class="statusbar">
+    <span class="dot"></span>
+    <span>SERVER: ELSEWHERE</span>
+    <span class="sep">|</span>
+    <span>3 REALMS ONLINE</span>
+    <span class="sep">|</span>
+    <span>EST. 2008</span>
+  </div>
+
+  <!-- ===== HEADER: the "login screen" ===== -->
+  <header class="login">
+    <p class="system">&gt; connecting to realm list<span class="cursor">_</span></p>
+    <h1>Logged In to Elsewhere</h1>
+    <p class="subtitle">Three artists who walked into online fantasy worlds and treated them as real places</p>
+    <p class="curator">Exhibition curated by <strong>Rishi Boominathan</strong></p>
+    <a class="button" href="#realms">Choose a realm</a>
+  </header>
+
+  <main>
+
+    <!-- ===== CURATORIAL TEXT: styled like a parchment "quest log" ===== -->
+    <section class="scroll" id="about">
+      <h2>About the Exhibition</h2>
+
+      <p>Every work in this show takes place inside an online fantasy world: a floating city, a role-playing realm full of castles, or a medieval kingdom with dragons. These places exist only on servers, yet thousands of people log in at the same time to live, build, and play in them.</p>
+
+      <p>Cao Fei built <em>RMB City</em> in Second Life from 2008 to 2011, a crowded, imaginary Chinese megacity whose land and buildings she sold to real collectors and museums. In the same years, Jon Rafman toured Second Life as a giant Kool-Aid Man avatar, guiding live audiences through user-built castles, temples, and dreamlike landscapes. Starting in 2012, Angela Washko skipped the quests in World of Warcraft and instead stopped other players to ask them about gender and how women are treated in the game.</p>
+
+      <p>All three artists ignore what these worlds were designed for. They don&rsquo;t build to win, fight to level up, or simply escape. Instead, they treat the fantasy world as a real public place with its own economy, tourism, and social rules. In doing so, they show that the people who log in bring real-world habits with them: land speculation, sightseeing, and sexism follow players through the login screen.</p>
+
+      <p class="note">This site is designed like a game launcher. Each work below is a &ldquo;realm&rdquo; you can enter, but what you find inside is closer to a city, a guided tour, and a town hall meeting than a game.</p>
+    </section>
+
+    <!-- ===== THE WORKS: each one is a "realm" card ===== -->
+    <section id="realms">
+      <h2 class="realms-title">Realm List</h2>
+
+      <!-- Work 1 -->
+      <article class="realm">
+        <img src="img/work1.svg" alt="Illustration of a floating island city with towers and a 'for sale' sign">
+        <div class="realm-info">
+          <p class="realm-meta"><span class="online">● ONLINE</span> Second Life &middot; 2008&ndash;2011</p>
+          <h3>RMB City</h3>
+          <p class="artist">Cao Fei (as her avatar China Tracy)</p>
+          <p>A fictional Chinese megacity built inside Second Life. Instead of keeping it as a private artwork, Cao Fei sold its virtual land and buildings to real collectors and art institutions, who used them to host events. The city opened to the public on January 10, 2009, turning a fantasy skyline into a working real-estate market that mirrored China&rsquo;s own building boom.</p>
+          <a class="enter" href="https://anthology.rhizome.org/rmb-city" target="_blank" rel="noopener">Enter realm: Rhizome Net Art Anthology &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Work 2 -->
+      <article class="realm">
+        <img src="img/work2.svg" alt="Illustration of a dotted tour route winding past castles and temples on a map">
+        <div class="realm-info">
+          <p class="realm-meta"><span class="online">● ONLINE</span> Second Life &middot; 2008&ndash;2011</p>
+          <h3>Kool-Aid Man in Second Life</h3>
+          <p class="artist">Jon Rafman</p>
+          <p>Live, participatory tours of Second Life led by Rafman&rsquo;s Kool-Aid Man avatar. Audiences booked a tour and suggested where to go and what to say to the people they met, visiting everything from beautiful fantasy builds to bizarre ones. The work treats a virtual world the way a tourist treats a foreign city: something to wander, gawk at, and talk about.</p>
+          <a class="enter" href="https://digiart21.org/art/kool-aid-man-in-second-life" target="_blank" rel="noopener">Enter realm: Digi Art 21 &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Work 3 -->
+      <article class="realm">
+        <img src="img/work3.svg" alt="Illustration of an in-game chat window with a player conversation about gender">
+        <div class="realm-info">
+          <p class="realm-meta"><span class="online">● ONLINE</span> World of Warcraft &middot; 2012&ndash;ongoing</p>
+          <h3>The Council on Gender Sensitivity and Behavioral Awareness in World of Warcraft</h3>
+          <p class="artist">Angela Washko</p>
+          <p>An ongoing performance inside World of Warcraft. Instead of killing dragons and following quests, Washko&rsquo;s character stops other players and interviews them about sexist and homophobic language in the game. The game&rsquo;s chat becomes a public forum, and the answers show how real-world attitudes about gender travel into a medieval fantasy kingdom.</p>
+          <a class="enter" href="https://www.hiap.fi/resident/angela-washko/" target="_blank" rel="noopener">Enter realm: HIAP artist page &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER: sources ===== -->
+  <footer>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://anthology.rhizome.org/rmb-city" target="_blank" rel="noopener">RMB City &ndash; Rhizome Net Art Anthology</a></li>
+      <li><a href="https://digiart21.org/art/kool-aid-man-in-second-life" target="_blank" rel="noopener">Kool-Aid Man in Second Life &ndash; Digi Art 21</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Jon_Rafman" target="_blank" rel="noopener">Jon Rafman &ndash; Wikipedia</a></li>
+      <li><a href="https://www.hiap.fi/resident/angela-washko/" target="_blank" rel="noopener">Angela Washko &ndash; HIAP residency page</a></li>
+      <li><a href="https://www.hudsonvalleymoca.org/s/Washko-Only.pdf" target="_blank" rel="noopener">Playing a Girl &ndash; Hudson Valley MOCA (PDF)</a></li>
+    </ul>
+    <p class="system">&gt; logout complete. thanks for visiting elsewhere.</p>
+  </footer>
+
+</body>
+</html>

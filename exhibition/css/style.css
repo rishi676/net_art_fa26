@@ -1,0 +1,183 @@
+/* =========================================================
+   Logged In to Elsewhere — stylesheet
+   Design idea: the site looks like a fantasy-game launcher
+   (dark stone, gold trim, parchment) mixed with plain server
+   text (green terminal font). That mix is the show's point:
+   fantasy worlds that are really just servers full of people.
+   ========================================================= */
+
+/* ---- Colors stored as variables so they're easy to change ---- */
+:root {
+  --stone: #15131a;        /* page background */
+  --stone-light: #221f29;  /* card background */
+  --gold: #d9b25f;         /* fantasy trim */
+  --gold-dim: #8a6f38;
+  --parchment: #efe3c6;    /* curatorial "scroll" */
+  --ink: #2b2118;          /* text on parchment */
+  --text: #e9e4d8;         /* text on dark */
+  --terminal: #7dffa1;     /* server / system text */
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--stone); }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 120% 900px at top, #2c2640 0%, var(--stone) 100%) no-repeat var(--stone);
+  color: var(--text);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: "Cinzel", Georgia, serif;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+a { color: var(--gold); }
+
+/* ---- Terminal-style text ---- */
+.system,
+.statusbar,
+.realm-meta {
+  font-family: "VT323", monospace;
+  color: var(--terminal);
+}
+
+/* ---- Top status bar ---- */
+.statusbar {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0.4rem 1rem;
+  font-size: 1.1rem;
+  background: #000;
+  border-bottom: 1px solid var(--gold-dim);
+}
+.statusbar .sep { color: var(--gold-dim); }
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--terminal);
+  box-shadow: 0 0 8px var(--terminal);
+}
+
+/* ---- Login-screen header ---- */
+.login {
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+}
+.login .system { font-size: 1.3rem; margin: 0; }
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.login h1 {
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  margin: 0.5rem 0;
+  text-shadow: 0 0 25px rgba(217, 178, 95, 0.4);
+}
+.subtitle {
+  font-style: italic;
+  font-size: 1.3rem;
+  max-width: 36rem;
+  margin: 0 auto 1rem;
+}
+.curator { color: var(--gold); margin-bottom: 2rem; }
+
+.button {
+  display: inline-block;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--stone);
+  background: linear-gradient(var(--gold), var(--gold-dim));
+  padding: 0.7rem 1.8rem;
+  border: 2px solid #f5dea0;
+  border-radius: 4px;
+}
+.button:hover { filter: brightness(1.15); }
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---- Curatorial text on parchment ---- */
+.scroll {
+  background: var(--parchment);
+  color: var(--ink);
+  padding: 2.5rem clamp(1.5rem, 5vw, 3.5rem);
+  border: 3px double var(--gold-dim);
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  margin-bottom: 4rem;
+}
+.scroll h2 { color: var(--ink); margin-top: 0; text-align: center; }
+.scroll .note {
+  font-style: italic;
+  border-top: 1px solid var(--gold-dim);
+  padding-top: 1rem;
+}
+
+/* ---- Realm list (the artworks) ---- */
+.realms-title { text-align: center; font-size: 2rem; }
+
+.realm {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;   /* image | text */
+  gap: 2rem;
+  align-items: center;
+  background: var(--stone-light);
+  border: 1px solid var(--gold-dim);
+  border-left: 5px solid var(--gold);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.realm:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(217, 178, 95, 0.25);
+}
+.realm img {
+  width: 100%;
+  border: 1px solid var(--gold-dim);
+  display: block;
+}
+.realm h3 { margin: 0.2rem 0; font-size: 1.4rem; }
+.realm-meta { font-size: 1.15rem; margin: 0; }
+.artist { color: var(--gold); font-style: italic; margin: 0 0 0.6rem; }
+.enter {
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-dim);
+}
+.enter:hover { border-bottom-color: var(--gold); }
+
+/* ---- Footer ---- */
+footer {
+  max-width: 980px;
+  margin: 3rem auto 0;
+  padding: 2rem 1.5rem 3rem;
+  border-top: 1px solid var(--gold-dim);
+  font-size: 1rem;
+}
+footer h2 { font-size: 1.2rem; }
+footer .system { margin-top: 2rem; }
+
+/* ---- Phones: stack image above text ---- */
+@media (max-width: 720px) {
+  .realm { grid-template-columns: 1fr; }
+}
+
+/* ---- Respect people who turn off animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  .realm, .realm:hover { transition: none; transform: none; }
+}

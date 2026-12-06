@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- dusk landscape behind the chat -->
+  <rect width="400" height="300" fill="#1f2a3a"/>
+  <path d="M0 200 L70 130 L130 180 L200 110 L270 170 L330 120 L400 170 L400 300 L0 300 Z" fill="#2f3d33"/>
+  <path d="M0 240 L90 200 L180 235 L260 205 L400 240 L400 300 L0 300 Z" fill="#253026"/>
+  <!-- chat window -->
+  <rect x="20" y="40" width="360" height="200" rx="6" fill="#000" opacity=".72" stroke="#d9b25f"/>
+  <rect x="20" y="40" width="360" height="22" rx="6" fill="#3a2f1a"/>
+  <text x="32" y="56" font-family="monospace" font-size="12" fill="#d9b25f">General  |  Trade  |  Council</text>
+  <g font-family="monospace" font-size="12">
+    <text x="32" y="86" fill="#ff9de2">[Council]: Hi! Can I ask you a few</text>
+    <text x="32" y="102" fill="#ff9de2">questions about gender in this game?</text>
+    <text x="32" y="126" fill="#7dc4ff">[Player]: lol sure. why?</text>
+    <text x="32" y="150" fill="#ff9de2">[Council]: Do you think women are</text>
+    <text x="32" y="166" fill="#ff9de2">treated differently here?</text>
+    <text x="32" y="190" fill="#7dc4ff">[Player]: ...well</text>
+    <text x="32" y="222" fill="#7dffa1">&gt; Player is typing_</text>
+  </g>
+  <!-- tiny quest marker ignored -->
+  <g transform="translate(345 265)">
+    <text font-family="Georgia,serif" font-size="28" fill="#ffd34d" text-anchor="middle">!</text>
+  </g>
+  <text x="335" y="290" font-family="monospace" font-size="9" fill="#ffd34d" text-anchor="end">quest ignored</text>
+</svg>
