@@ -1,0 +1,311 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* The sky temple sits behind everything. At the very end the whole
+   quilt fades away and this is what's left. */
+body {
+  background-image: url("../images/sky-temple.jpg");
+  background-size: cover;
+  background-position: center 40%;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  /* The "thread" color of the solid tiles. It starts gold and
+     script.js changes it to purple as the story moves forward. */
+  --thread: #c9a227;
+}
+
+/* Full-window grid: 12 columns x 8 rows. (The original had 6 rows, which
+   pushed the last 7 tiles off the bottom of the screen. 8 rows fits all 27.)
+   The grid's own misty background covers any small holes, so the sky temple
+   is only fully seen at the ending. */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  background: #c9ccd6;
+  grid-auto-flow: dense;
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  z-index: 1;            /* sits on top of the hidden ending view */
+  transition: opacity 3s ease;
+}
+
+/* ---------- The ending view (behind the quilt) ---------- */
+#temple-view {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0d1420;
+}
+/* Blurred, darker copy of the image that fills the whole screen */
+.temple-blur {
+  position: absolute;
+  inset: -60px;          /* bigger than the screen so blurry edges don't show */
+  background-image: url("../images/sky-temple.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px) brightness(0.55);
+}
+/* The real image: full height, never stretched, centered */
+#temple-view img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100vh;
+  width: auto;
+  max-width: 100vw;
+  object-fit: contain;
+  transform: translateX(-50%);
+  box-shadow: 0 0 80px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Tile sizes ---------- */
+.w2 { grid-column: span 2; }
+.w3 { grid-column: span 3; }
+.w4 { grid-column: span 4; }
+.h2 { grid-row: span 2; }
+
+/* ---------- Every tile ---------- */
+.tile {
+  position: relative;   /* so the fog and caption can sit on top of it */
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 2s ease;
+}
+
+/* ---------- Tile styles (same 8 as the original quilt) ---------- */
+.knight {
+  background-image: url("../images/knight.jpg");
+  background-size: cover;
+  background-position: center 30%;
+}
+.knight-tile {
+  background-image: url("../images/knight.jpg");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+.castle {
+  background-image: url("../images/castle.jpg");
+  background-size: cover;
+  background-position: center 35%;
+}
+.castle-tile {
+  background-image: url("../images/castle.jpg");
+  background-size: auto 260%;
+  background-position: 0 30%;
+  background-repeat: repeat-x;
+}
+.temple {
+  background-image: url("../images/sky-temple.jpg");
+  background-size: 320%;
+  background-position: 62% 62%;
+}
+.temple-tile {
+  background-image: url("../images/sky-temple.jpg");
+  background-size: auto 220%;
+  background-position: 0 25%;
+  background-repeat: repeat-x;
+}
+/* Solid block: color comes from --thread (gold → purple) */
+.gold {
+  background-color: var(--thread);
+  transition: background-color 2s ease, opacity 2s ease;
+}
+.gap {
+  background: transparent;
+}
+
+/* ---------- FOG OF WAR ---------- */
+/* script.js puts one .fog div inside every tile.
+   It's layers of soft white/grey blobs that slowly drift sideways. */
+.fog {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(205, 210, 220, 0.92);
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.9) 0%, transparent 45%),
+    radial-gradient(ellipse at 70% 60%, rgba(240,240,245,0.85) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 80%, rgba(180,185,200,0.8) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 20%, rgba(255,255,255,0.8) 0%, transparent 35%);
+  background-size: 200% 200%;
+  animation: drift 14s ease-in-out infinite alternate;
+  transition: opacity 1.8s ease;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 60%; }
+}
+
+/* When a tile is "cleared" its fog fades out */
+.tile.cleared .fog {
+  opacity: 0;
+}
+
+/* ---------- The next quest tile glows so you know where to click ---------- */
+.tile.next {
+  cursor: pointer;
+  z-index: 2;
+}
+.tile.next .fog {
+  opacity: 0.35;   /* fog thins out so you can just see what's under it */
+}
+.tile.next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  box-shadow: inset 0 0 25px 6px rgba(255, 215, 100, 0.9);
+  animation: pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+
+/* ---------- HOVER: tile lifts, zooms a little, stitched border ---------- */
+.tile.next:hover,
+.tile.done:hover {
+  transform: scale(1.05) translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+/* Stitched border = a dashed outline drawn just inside the tile */
+.tile.next:hover::after,
+.tile.done:hover::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px dashed rgba(255, 240, 200, 0.9);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Caption: scene title shown at the bottom of a tile on hover */
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px 10px;
+  background: rgba(20, 15, 10, 0.75);
+  color: #f3e6c4;
+  font-size: 14px;
+  font-style: italic;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.tile.next:hover .caption,
+.tile.done:hover .caption {
+  opacity: 1;
+}
+
+/* ---------- Status bar ---------- */
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 6px 12px;
+  background: rgba(20, 15, 10, 0.75);
+  color: #f3e6c4;
+  font-size: 13px;
+  letter-spacing: 1px;
+  border: 1px solid rgba(243, 230, 196, 0.4);
+}
+#hud span + span::before {
+  content: " · ";
+}
+
+/* ---------- Pop-up panels (intro, scene, ending) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 5, 0.55);
+  opacity: 0;
+  pointer-events: none;   /* hidden panels can't be clicked */
+  transition: opacity 0.5s ease;
+}
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.panel {
+  max-width: 460px;
+  padding: 30px 34px;
+  background: #f3e6c4;   /* parchment */
+  color: #2b1d0e;
+  border: 3px double #6b4a1f;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  line-height: 1.55;
+}
+.panel h1, .panel h2 {
+  margin-bottom: 14px;
+  font-weight: normal;
+}
+.act-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8a6a2f;
+  margin-bottom: 8px;
+}
+.panel button {
+  margin-top: 20px;
+  padding: 8px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  background: #2b1d0e;
+  color: #f3e6c4;
+  border: none;
+  cursor: pointer;
+}
+.panel button:hover {
+  background: #6b4a1f;
+}
+
+/* Ending panel sits off to the right so it doesn't cover the temple */
+#ending {
+  background: transparent;
+  justify-content: flex-end;
+  padding-right: 5vw;
+}
+.ending-panel {
+  max-width: 340px;
+}
+/* On narrow screens there's no room beside the image, so put it at the bottom */
+@media (max-width: 1100px) {
+  #ending {
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 0 5vh 0;
+  }
+}
+.ending-panel {
+  background: rgba(243, 230, 196, 0.88);
+}
+.credits {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #6b5a3a;
+}
+
+/* ---------- THE ENDING: the whole quilt fades away ---------- */
+body.ending .grid-container {
+  opacity: 0;
+  pointer-events: none;
+}
+body.ending #hud {
+  display: none;
+}

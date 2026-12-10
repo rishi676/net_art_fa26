@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kingdom Quilt: The Knight's Quest</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!--
+  Final re-edit of my Digital Quilt ("Kingdom Quilt").
+  The quilt is now a quest map: every tile starts covered in fog,
+  and clicking the glowing tile plays one scene of The Knight's story.
+
+  Image credits:
+  - Knight: key art from Kingdom Come: Deliverance (Warhorse Studios)
+  - Castle: Sparth (2019)
+  - Sky temple: original artist credited on the live page
+-->
+<body>
+
+  <!-- Small status bar in the corner: which act / scene you are on -->
+  <div id="hud">
+    <span id="hud-act">Act I · Grief</span>
+    <span id="hud-count">Scene 1 / 9</span>
+  </div>
+
+  <!-- The final view, hidden behind the quilt until the ending.
+       The image is tall and small, so instead of stretching it across the screen
+       (blurry), we show it whole and sharp in the middle, with a soft blurred
+       copy filling the sides. -->
+  <div id="temple-view">
+    <div class="temple-blur"></div>
+    <img src="images/sky-temple.jpg" alt="A golden-domed temple floating above the clouds">
+  </div>
+
+  <!-- The quilt. Tiles with data-scene are the quest tiles (1 to 9, in story order).
+       All other tiles are decoration that clears when its act is finished. -->
+  <div class="grid-container">
+    <div class="tile knight h2 w2" data-scene="1" data-act="1"></div>
+    <div class="tile castle-tile w4" data-scene="4" data-act="2"></div>
+    <div class="tile temple-tile w3" data-act="3"></div>
+    <div class="tile gold w3 h2" data-act="1"></div>
+
+    <div class="tile temple w2 h2" data-scene="7" data-act="3"></div>
+    <div class="tile knight-tile w3" data-act="1"></div>
+    <div class="tile gap w2" data-act="3"></div>
+    <div class="tile castle w3 h2" data-scene="5" data-act="2"></div>
+
+    <div class="tile gold w2" data-act="2"></div>
+    <div class="tile castle-tile w3" data-act="2"></div>
+    <div class="tile knight w2 h2" data-scene="2" data-act="1"></div>
+    <div class="tile gap w2" data-act="3"></div>
+
+    <div class="tile temple-tile w3" data-act="3"></div>
+    <div class="tile gold w2 h2" data-act="2"></div>
+    <div class="tile knight-tile w3" data-act="1"></div>
+    <div class="tile temple w2" data-scene="8" data-act="3"></div>
+
+    <div class="tile castle w4 h2" data-scene="6" data-act="2"></div>
+    <div class="tile gap w2" data-act="3"></div>
+    <div class="tile knight-tile w2" data-act="1"></div>
+    <div class="tile castle-tile w2" data-act="2"></div>
+
+    <div class="tile temple w2 h2" data-scene="9" data-act="3"></div>
+    <div class="tile gold w2" data-act="3"></div>
+    <div class="tile temple-tile w3" data-act="3"></div>
+    <div class="tile knight w2" data-scene="3" data-act="1"></div>
+    <div class="tile castle-tile w2" data-act="2"></div>
+    <div class="tile gap w2" data-act="3"></div>
+    <div class="tile knight-tile w3" data-act="1"></div>
+  </div>
+
+  <!-- Title card shown at the start -->
+  <div id="intro" class="overlay show">
+    <div class="panel">
+      <p class="act-label">Kingdom Quilt</p>
+      <h1>The Knight's Quest</h1>
+      <p>The map is lost in fog. Click the glowing tile to begin.</p>
+      <button id="start-btn">Begin</button>
+    </div>
+  </div>
+
+  <!-- Scene panel: the text gets filled in by script.js -->
+  <div id="scene" class="overlay">
+    <div class="panel">
+      <p class="act-label" id="scene-act"></p>
+      <h2 id="scene-title"></h2>
+      <p id="scene-text"></p>
+      <button id="scene-btn">Continue</button>
+    </div>
+  </div>
+
+  <!-- Ending: appears after the quilt fades away -->
+  <div id="ending" class="overlay">
+    <div class="panel ending-panel">
+      <h2>The Knight has arrived.</h2>
+      <p>The armor was never meant to be worn forever.</p>
+      <p class="credits">Images: Kingdom Come: Deliverance key art (Warhorse Studios) · castle by Sparth (2019) · sky temple background.</p>
+      <button id="replay-btn">Play again</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
