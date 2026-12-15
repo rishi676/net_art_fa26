@@ -50,17 +50,83 @@ body {
   background-position: center;
   filter: blur(30px) brightness(0.55);
 }
-/* The real image: full height, never stretched, centered */
-#temple-view img {
+/* The frame: full height, same shape as the image, centered.
+   The image inside is never stretched, so it stays sharp. */
+.temple-frame {
   position: absolute;
   top: 0;
   left: 50%;
   height: 100vh;
-  width: auto;
+  aspect-ratio: 736 / 1104;     /* the image's real width / height */
   max-width: 100vw;
-  object-fit: contain;
   transform: translateX(-50%);
+  transform-origin: 64% 59%;    /* zoom toward the golden dome */
   box-shadow: 0 0 80px 20px rgba(0, 0, 0, 0.5);
+}
+.temple-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Light rays spinning slowly out of the golden dome */
+.rays {
+  position: absolute;
+  left: 64%;
+  top: 59%;
+  width: 220vh;
+  height: 220vh;
+  margin-left: -110vh;   /* center the rays on the dome (half the size) */
+  margin-top: -110vh;
+  background: repeating-conic-gradient(
+    rgba(255, 225, 150, 0.22) 0deg 4deg,
+    transparent 4deg 15deg
+  );
+  /* fade the rays out toward the edges, like real light */
+  -webkit-mask-image: radial-gradient(circle, black 0%, transparent 45%);
+  mask-image: radial-gradient(circle, black 0%, transparent 45%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Golden specks that float up from the bottom (script.js adds them) */
+.rise {
+  position: absolute;
+  bottom: -10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe9a8;
+  box-shadow: 0 0 10px 3px rgba(255, 210, 100, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+}
+
+/* What happens when the ending starts */
+body.ending .temple-frame {
+  animation: slowzoom 30s ease-out 1.5s forwards;
+}
+body.ending .rays {
+  animation: raysin 4s ease 2.5s forwards, spin 90s linear infinite;
+}
+@keyframes slowzoom {
+  from { transform: translateX(-50%) scale(1); }
+  to   { transform: translateX(-50%) scale(1.07); }
+}
+@keyframes raysin {
+  to { opacity: 1; }
+}
+@keyframes spin {
+  from { rotate: 0deg; }
+  to   { rotate: 360deg; }
 }
 
 /* ---------- Tile sizes ---------- */
@@ -120,25 +186,60 @@ body {
 
 /* ---------- FOG OF WAR ---------- */
 /* script.js puts one .fog div inside every tile.
-   It's layers of soft white/grey blobs that slowly drift sideways. */
+   The fog is a misty base color with TWO layers of puffy clouds on top
+   (::before and ::after). The layers drift at different speeds and in
+   opposite directions, which makes the clouds look like they have depth. */
 .fog {
   position: absolute;
   inset: 0;
-  background-color: rgba(205, 210, 220, 0.92);
-  background-image:
-    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.9) 0%, transparent 45%),
-    radial-gradient(ellipse at 70% 60%, rgba(240,240,245,0.85) 0%, transparent 50%),
-    radial-gradient(ellipse at 40% 80%, rgba(180,185,200,0.8) 0%, transparent 40%),
-    radial-gradient(ellipse at 90% 20%, rgba(255,255,255,0.8) 0%, transparent 35%);
-  background-size: 200% 200%;
-  animation: drift 14s ease-in-out infinite alternate;
+  overflow: hidden;
+  background: rgba(196, 202, 218, 0.97);   /* one flat color so tile edges blend together */
   transition: opacity 1.8s ease;
   pointer-events: none;
 }
 
+/* A cloud "puff" is a cluster of soft white circles. The pattern repeats,
+   and blur() softens the edges so they look like real clouds.
+   script.js tells each tile where it sits on the screen (--fx, --fy), so the
+   clouds line up from tile to tile and read as ONE cloud bank over the map. */
+.fog::before,
+.fog::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -50%;
+  width: 200%;
+  height: 140%;
+  background-image:
+    radial-gradient(ellipse 18% 14% at 15% 35%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(ellipse 14% 12% at 24% 28%, rgba(255,255,255,0.85), transparent),
+    radial-gradient(ellipse 20% 13% at 30% 40%, rgba(248,249,255,0.8), transparent),
+    radial-gradient(ellipse 16% 12% at 62% 72%, rgba(255,255,255,0.85), transparent),
+    radial-gradient(ellipse 22% 15% at 74% 66%, rgba(244,246,252,0.8), transparent),
+    radial-gradient(ellipse 12% 10% at 84% 74%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(ellipse 15% 11% at 55% 15%, rgba(250,250,255,0.7), transparent),
+    radial-gradient(ellipse 20% 12% at 45% 85%, rgba(255,255,255,0.75), transparent),
+    radial-gradient(ellipse 17% 13% at 90% 30%, rgba(250,251,255,0.8), transparent),
+    radial-gradient(ellipse 13% 10% at 5% 80%, rgba(255,255,255,0.75), transparent),
+    radial-gradient(ellipse 24% 16% at 40% 60%, rgba(225,230,242,0.7), transparent);
+  background-size: 900px 560px;
+  background-position: var(--fx, 0) var(--fy, 0);
+  filter: blur(10px);
+  animation: drift 60s linear infinite;
+}
+
+/* Back layer: bigger, greyer, slower, drifting the other way */
+.fog::after {
+  background-size: 1400px 820px;
+  opacity: 0.55;
+  filter: blur(18px) brightness(0.9);
+  animation-duration: 100s;
+  animation-direction: reverse;
+}
+
 @keyframes drift {
-  from { background-position: 0% 0%; }
-  to   { background-position: 100% 60%; }
+  from { transform: translateX(0); }
+  to   { transform: translateX(450px); }
 }
 
 /* When a tile is "cleared" its fog fades out */
@@ -152,20 +253,40 @@ body {
   z-index: 2;
 }
 .tile.next .fog {
-  opacity: 0.35;   /* fog thins out so you can just see what's under it */
+  opacity: 0.2;    /* fog parts so you can see what's under it */
 }
 .tile.next::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
-  box-shadow: inset 0 0 25px 6px rgba(255, 215, 100, 0.9);
+  border: 2px solid rgba(255, 220, 120, 0.95);
+  box-shadow:
+    inset 0 0 35px 10px rgba(255, 210, 90, 0.95),
+    0 0 30px 8px rgba(255, 210, 90, 0.8);
   animation: pulse 1.6s ease-in-out infinite;
   pointer-events: none;
 }
 @keyframes pulse {
-  0%, 100% { opacity: 0.4; }
+  0%, 100% { opacity: 0.5; }
   50%      { opacity: 1; }
+}
+
+/* Little twinkling sparkles on the next tile (script.js adds them) */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff6d0;
+  box-shadow: 0 0 8px 3px rgba(255, 215, 100, 0.9);
+  z-index: 3;
+  pointer-events: none;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3); }
+  50%      { opacity: 1; transform: scale(1.2); }
 }
 
 /* ---------- HOVER: tile lifts, zooms a little, stitched border ---------- */

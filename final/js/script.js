@@ -68,6 +68,21 @@ tiles.forEach(function (tile) {
   }
 });
 
+// Tell each tile's fog where the tile sits on the screen, so the cloud
+// pattern continues smoothly from one tile into the next.
+// (The fog layer starts 50% to the left and 20% above its tile, so we account for that.)
+function lineUpClouds() {
+  tiles.forEach(function (tile) {
+    const fog = tile.querySelector(".fog");
+    const x = -tile.offsetLeft + tile.offsetWidth * 0.5;
+    const y = -tile.offsetTop  + tile.offsetHeight * 0.2;
+    fog.style.setProperty("--fx", x + "px");
+    fog.style.setProperty("--fy", y + "px");
+  });
+}
+lineUpClouds();
+window.addEventListener("resize", lineUpClouds);
+
 // Helper: find the quest tile for a scene number
 function getSceneTile(number) {
   return document.querySelector('.tile[data-scene="' + number + '"]');
@@ -76,7 +91,25 @@ function getSceneTile(number) {
 // Make a tile glow so the player knows to click it next
 function markNext(number) {
   const tile = getSceneTile(number);
-  if (tile) tile.classList.add("next");
+  if (!tile) return;
+  tile.classList.add("next");
+
+  // Sprinkle 8 sparkles at random spots, each twinkling at its own time
+  for (let i = 0; i < 8; i++) {
+    const sparkle = document.createElement("span");
+    sparkle.className = "sparkle";
+    sparkle.style.left = (5 + Math.random() * 90) + "%";
+    sparkle.style.top  = (5 + Math.random() * 90) + "%";
+    sparkle.style.animationDelay = (Math.random() * 1.8) + "s";
+    tile.appendChild(sparkle);
+  }
+}
+
+// Remove the sparkles from a tile once its scene is finished
+function removeSparkles(tile) {
+  tile.querySelectorAll(".sparkle").forEach(function (sparkle) {
+    sparkle.remove();
+  });
 }
 
 
@@ -120,6 +153,7 @@ sceneBtn.addEventListener("click", function () {
   const tile = getSceneTile(currentScene);
   tile.classList.remove("next");
   tile.classList.add("done", "cleared");
+  removeSparkles(tile);
 
   const finishedAct = scenes[currentScene - 1].act;
   currentScene = currentScene + 1;
@@ -156,14 +190,30 @@ function updateHud() {
 
 // ---------- 6. THE ENDING ----------
 // All fog clears, then the whole quilt fades away and only the sky temple is left.
+// The CSS (body.ending) handles the light rays and the slow zoom.
 function playEnding() {
   clearAct(3);
+  addRisingLights();
   setTimeout(function () {
     document.body.classList.add("ending");
   }, 1500);
+  // Wait until the rays have come in before showing the final message
   setTimeout(function () {
     endingPanel.classList.add("show");
-  }, 4500);
+  }, 6500);
+}
+
+// 40 golden specks that float up over the temple, each at its own speed
+function addRisingLights() {
+  const frame = document.querySelector(".temple-frame");
+  for (let i = 0; i < 40; i++) {
+    const speck = document.createElement("span");
+    speck.className = "rise";
+    speck.style.left = (Math.random() * 100) + "%";
+    speck.style.animationDuration = (7 + Math.random() * 8) + "s";
+    speck.style.animationDelay = (2 + Math.random() * 10) + "s";
+    frame.appendChild(speck);
+  }
 }
 
 
